@@ -44,7 +44,7 @@
   }
   function follow() {
     const b = piece.getBoundingClientRect();
-    if (b.top < 90 || b.bottom > innerHeight - 170) scrollBy({ top: b.top - innerHeight * .4, behavior: calm.matches ? 'auto' : 'smooth' });
+    if (b.top < 90 || b.bottom > innerHeight - (matchMedia('(min-width: 860px)').matches ? 16 : 170)) scrollBy({ top: b.top - innerHeight * .4, behavior: calm.matches ? 'auto' : 'smooth' });
   }
   async function walk(to) {
     const step = Math.sign(to - pos);
@@ -83,7 +83,7 @@
         piece.classList.remove('nap'); lock(false); say.textContent = '休み終わり。さあ、もう一度。'; rollBtn.focus({ preventScroll: true });
       } else if (s.fx === 'back' && !again) {
         wentBack = true; lock(true); say.textContent = '3マス戻ります。'; await walk(pos - 3); lock(false);
-        say.textContent = `「${STORY[pos].t}」まで戻りました。もう一度どうぞ。`; rollBtn.focus({ preventScroll: true });
+        say.textContent = `「${STORY[pos].t}」まで戻りました。`; rollBtn.focus({ preventScroll: true });
       } else roll();
     };
     card.showModal();

@@ -253,11 +253,11 @@ a:hover { text-decoration-thickness: 2px; }
   .piece { width: 5.2cqw; margin: -8.6cqw 0 0 -2.6cqw; }
   .gate { width: 15cqw; height: 14cqw; bottom: 1.1cqw; }
   .g1 { left: 55.8cqw; } .g2 { right: 5.4cqw; }
-  .dice { position: absolute; left: 25.5cqw; bottom: 9.3cqw; margin: 0; padding: 0; width: 19cqw; border: 0; background: none; }
-  .roll { flex-direction: column; gap: 14px; }
-  .roll .btn { padding: 8px 18px; }
-  .stage { --s: 4.8cqw; }
-  .say { font-size: 13px; line-height: 1.5; margin-top: 6px; }
+  .dice { position: absolute; left: 55.6cqw; top: 2.4cqw; bottom: auto; margin: 0; padding: 1.1cqw 1.2cqw .6cqw; width: 33cqw; box-shadow: 0 5px 0 var(--moss); }
+  .roll { gap: 2.4cqw; }
+  .roll .btn { padding: .9cqw 2.2cqw; font-size: clamp(17px, 1.85cqw, 22px); }
+  .stage { --s: 5.4cqw; }
+  .say { font-size: 13px; line-height: 1.5; min-height: 1.5em; margin-top: .9cqw; }
 }
 
 /* ==== 図と写真 ==== */
