@@ -1,0 +1,27 @@
+name: noteの最新記事を反映
+on:
+  schedule:
+    - cron: '23 21 * * *' # 毎日 6:23（日本時間）ごろ
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: note
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_note.py
+      - name: 変わっていたら保存して公開する
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am 'Update latest note articles'
+          git push
+          # 自動の push では Pages の公開が始まらないため、公開を頼む
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

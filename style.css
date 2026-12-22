@@ -277,6 +277,19 @@ a.thumb:hover { transform: translateY(-4px) rotate(-.6deg); }
 .feature p + h3, .feature h3 + p, .feature p + p { margin-top: 10px; }
 .feature h3 { font-size: clamp(20px, 2.2vw, 25px); word-break: auto-phrase; }
 .biz { margin-top: 56px; }
+.latest { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; margin-top: 28px; padding: 14px 20px; border: 2px solid var(--moss); border-radius: 12px; }
+.latest span { font-size: 14px; font-weight: 700; color: var(--green); }
+.latest time, .posts time { font-size: 14px; color: var(--note); }
+
+/* noteの最新記事 */
+.news { padding-top: 0; }
+.posts { display: grid; gap: 32px 28px; margin-top: 32px; }
+.posts a { display: block; color: var(--ink); text-decoration: none; }
+.posts img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; transition: transform .2s; }
+.posts a:hover img { transform: translateY(-4px); }
+.posts a:hover h3 { color: var(--green); }
+.posts h3 { margin-top: 12px; font-size: 18px; word-break: auto-phrase; }
+.more { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 28px; }
 .works { display: grid; gap: 32px 28px; margin-top: 12px; }
 .works a { color: var(--ink); text-decoration: none; }
 .works img { width: 100%; height: auto; padding: 14px 30px 0; border-radius: 12px; background: #DCEBE8; transition: transform .2s; }
@@ -323,6 +336,7 @@ img.wide { width: min(460px, 100%); height: auto; }
   .split { grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 5vw, 72px); }
   .feature { grid-template-columns: 1.25fr 1fr; }
   .works { grid-template-columns: repeat(2, 1fr); }
+  .posts { grid-template-columns: repeat(3, 1fr); }
   .items > .pic { grid-template-columns: minmax(240px, 380px) 1fr; }
   .steps { grid-template-columns: repeat(3, 1fr); }
   .steps li:not(:last-child)::after { left: calc(100% + 6px); top: 50%; height: 0; width: 24px; border-left: 0; border-top: 4px dotted #B98A55; }
