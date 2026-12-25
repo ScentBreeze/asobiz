@@ -343,3 +343,96 @@ img.wide { width: min(460px, 100%); height: auto; }
   .steps li:nth-child(3)::after { display: none; }
 }
 @media (min-width: 960px) { .works { grid-template-columns: repeat(4, 1fr); } }
+
+
+/* 会社の情報を載せたフッター（3案共通の骨組み） */
+.logo { gap: 10px; }
+.logo .corp { font-size: 12px; font-weight: 500; letter-spacing: .08em; opacity: .75; }
+.corp-foot { display: grid; gap: 28px 48px; margin-top: 72px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,.2); font-size: 14px; }
+.corp-foot p { margin: 0; }
+.corp-foot .fname { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+.corp-foot ul { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.corp-foot ul a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.corp-foot ul a:hover { text-decoration: underline; }
+.corp-foot .copy { font-size: 13px; opacity: .7; }
+@media (min-width: 760px) {
+  .corp-foot { grid-template-columns: 1.2fr 2fr auto; align-items: start; }
+  .corp-foot .fmap { flex-direction: column; } .corp-foot .fmap { display: grid; grid-template-columns: repeat(2, max-content); gap: 0 40px; }
+  .corp-foot .copy { grid-column: 1 / -1; }
+}
+/* ==== 案A「端正」 ====
+   白地・深緑・ゴシック見出し。角を立て、線は細く、影は使わない。
+   英字の小見出しで区切る、日本の会社サイトの定番の型。 */
+:root {
+  --paper: #FCFCFB; --soft: #F1F4F2; --moss: #1D3A2E; --green: #1F5C43;
+  --ink: #1E2420; --note: #5B625E; --line: #DCE0DD;
+  --yellow: #1F5C43; --yellow-hover: #174634;
+  --serif: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --en: "Inter", "Noto Sans JP", sans-serif;
+}
+body { line-height: 1.95; letter-spacing: .03em; }
+h1, h2, h3 { font-weight: 700; letter-spacing: .04em; }
+h1 { letter-spacing: .03em; line-height: 1.5; }
+h2 { font-size: clamp(22px, 2.5vw, 30px); font-weight: 500; }
+h3 { font-weight: 700; }
+.en { margin-bottom: 10px; font: 600 13px/1 var(--en); letter-spacing: .14em; color: var(--green); }
+.en::before { content: ""; display: inline-block; width: 24px; height: 1px; margin-right: 12px; vertical-align: middle; background: currentColor; }
+.foot .en { color: #A9C4B6; }
+
+.head { padding-block: 14px; border-bottom: 1px solid var(--line); background: #fff; }
+.logo { font-family: var(--en); font-weight: 600; font-size: 22px; letter-spacing: 0; }
+.logo svg { stroke: var(--green); }
+.nav a { font-size: 14px; letter-spacing: .06em; }
+.nav a[aria-current]::after { left: 0; width: 100%; height: 2px; margin: 0; border-radius: 0; background: var(--green); bottom: 4px; }
+
+.btn { border-radius: 0; color: #fff; padding: 16px 44px; letter-spacing: .1em; font-weight: 500; }
+.btn::after { content: "→"; margin-left: 14px; }
+.foot .btn { background: #fff; color: var(--moss); }
+.foot .btn:hover { background: #E8EEEA; }
+:focus-visible { outline-color: #3A8F6A; }
+
+.quote { font-family: var(--sans); font-weight: 500; border-left-width: 2px; }
+.photo img, .thumb, .shots img, .posts img, .works img { border-radius: 0; }
+.thumb.plain, .soft .thumb.plain, .works img, .works li:nth-child(n) img { background: #F1F2F1; }
+.thumb.plain img, .works img, .steps img, .values img, .formula img, img.wide, .people img, .bubble img {
+  filter: grayscale(1) contrast(1.05);
+}
+a.thumb:hover, .works a:hover img, .posts a:hover img { transform: none; opacity: .85; }
+.works h3 { text-decoration: none; }
+.works h3::after { content: "→"; margin-left: 8px; color: var(--green); font-weight: 400; }
+.latest { border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; padding-inline: 0; }
+.latest span { font-family: var(--en); letter-spacing: .1em; }
+.items > li { border-top-color: var(--line); }
+.facts div { border-top-color: var(--line); }
+.facts div:last-child { border-bottom: 1px solid var(--line); }
+.facts dt { font-weight: 500; color: var(--ink); }
+.steps li, .steps li:nth-child(n) { border: 1px solid var(--line); border-radius: 0; background: #fff; box-shadow: none; }
+.steps li:not(:last-child)::after { border-left: 1px solid var(--green); border-top-color: var(--green); }
+@media (min-width: 760px) { .steps li:not(:last-child)::after { border-left: 0; border-top: 1px solid var(--green); } }
+.you { border-top: 1px solid var(--line); }
+.bubble { border-width: 1px; border-radius: 0; font-family: var(--sans); font-weight: 500; }
+.bubble::after { border-width: 0 1px 1px 0; }
+.bubble.yes { background: #EEF2EF; }
+.years li:last-child::after { background: #fff; border-width: 2px; }
+.mvv dd { font-weight: 500; }
+
+/* すごろく：盤はそのまま、マスとサイコロを落ち着いた札にする */
+.land { border: 1px solid var(--line); border-radius: 0; filter: saturate(.6) brightness(1.02); }
+.cell { border: 1px solid var(--moss); border-radius: 2px; background: #fff; box-shadow: 0 2px 0 rgba(29,58,46,.25); }
+.cells li:nth-child(3n+2) .cell, .cells li:nth-child(3n) .cell { background: #fff; }
+.cells li:nth-child(n) .cell.bad { background: var(--moss); box-shadow: 0 2px 0 rgba(0,0,0,.3); }
+.cell b { font-weight: 500; }
+.cell i { font-family: var(--sans); font-weight: 500; }
+.cell:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(29,58,46,.18); }
+.cell:active { transform: none; box-shadow: none; }
+.gate span { border: 0; border-radius: 0; background: var(--green); color: #fff; font-weight: 500; letter-spacing: .06em; }
+.gate:hover span { background: var(--moss); }
+.dice { border: 1px solid var(--line); border-radius: 0; background: #fff; }
+.cube span { border-width: 1px; border-radius: 4px; background: #fff; }
+.piece img { border: 3px solid #fff; outline: 1px solid var(--moss); }
+.piece::after { border-top-color: var(--moss); }
+.card { border: 0; border-radius: 0; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.card > img { border-bottom: 1px solid var(--line); filter: saturate(.7); }
+.card .badge { border-radius: 0; }
+.close { border-width: 1px; border-radius: 0; }
+@media (min-width: 860px) { .dice { box-shadow: none; } }
