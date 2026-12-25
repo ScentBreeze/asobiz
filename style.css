@@ -477,3 +477,30 @@ a.thumb:hover, .works a:hover img, .posts a:hover img { transform: none; opacity
 @media (prefers-reduced-motion: reduce) { .fb1 img, .fb1 li a::after { transition: none; } }
 /* 法人の方へのページの写真 */
 #system .thumb img, #ai .thumb img, #web .thumb img, #advisor .thumb img { aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* ==== 個人の方へ：イラストをやめ、写真と文字で見せる（2026-12-26） ====
+   写真は Unsplash の無料写真（assets/photo/）。 */
+.per-h1 { font-size: clamp(25px, 2.55vw, 36px); line-height: 1.6; }
+.per-h1 .nb:first-child { display: block; }
+.proof { border-block: 1px solid var(--line); }
+.proof dl > div { padding: 22px 0; }
+.proof dl > div + div { border-top: 1px solid var(--line); }
+.proof dt { font-size: 14px; font-weight: 500; }
+.proof dd { margin-top: 4px; font-weight: 500; }
+.proof b { margin-right: 4px; font: 600 clamp(38px, 4.4vw, 54px)/1.15 var(--en); letter-spacing: -.01em; color: var(--green); }
+.proof dd span { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; color: var(--note); }
+.concept .photo img { aspect-ratio: 3 / 2; object-fit: cover; }
+.formula.plain { margin-top: clamp(40px, 5vw, 64px); }
+.formula.plain > div:not(.op) { padding-top: 20px; border-top: 1px solid #B9C4BD; }
+.formula.plain > .goal { border-top: 2px solid var(--green); padding-top: 19px; }
+.thumb.ph img { aspect-ratio: 16 / 9; object-fit: cover; }
+.sides { display: grid; gap: 20px; }
+@media (min-width: 860px) {
+  .proof dl { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .proof dl > div { padding: 36px 32px; }
+  .proof dl > div:first-child { padding-left: 0; }
+  .proof dl > div + div { border-top: 0; border-left: 1px solid var(--line); }
+  .concept { grid-template-columns: 1fr 1.15fr; }
+  .formula.plain .op { padding-top: 34px; }
+  .sides { grid-template-columns: 1fr 1.35fr; gap: clamp(32px, 5vw, 72px); }
+}
