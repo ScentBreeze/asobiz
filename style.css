@@ -436,3 +436,17 @@ a.thumb:hover, .works a:hover img, .posts a:hover img { transform: none; opacity
 .card .badge { border-radius: 0; }
 .close { border-width: 1px; border-radius: 0; }
 @media (min-width: 860px) { .dice { box-shadow: none; } }
+
+/* ==== PCのすごろくを横幅いっぱいに（2026-12-25 試作） ====
+   盤の絵はそのままの大きさで中央に置き、左右の端の色（空・丘・畑）を画面の端まで延ばす。 */
+@media (min-width: 860px) {
+  .game { overflow-x: clip; padding: 0 0 0; }
+  .land { border: 0; }
+  .map::before, .map::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 50vw; z-index: -1;
+    filter: saturate(.6) brightness(1.02);
+  }
+  .map::before { right: 100%; background: linear-gradient(#DCEBE8 0 30.4%, #D3E3C4 30.4% 50%, #BFD8B4 50% 65.1%, #E8D3A4 65.1%); }
+  .map::after { left: 100%; background: linear-gradient(#DCEBE8 0 30%, #D3E3C4 30% 50.6%, #BFD8B4 50.6% 74.4%, #A9CBA0 74.4%); }
+
+}
