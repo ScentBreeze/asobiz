@@ -504,3 +504,23 @@ a.thumb:hover, .works a:hover img, .posts a:hover img { transform: none; opacity
   .formula.plain .op { padding-top: 34px; }
   .sides { grid-template-columns: 1fr 1.35fr; gap: clamp(32px, 5vw, 72px); }
 }
+
+/* ==== 導線：無料動画への入口と、個人・法人に分けた問い合わせ（2026-12-26） ==== */
+.nav .cta { align-self: center; padding: 9px 18px; background: var(--green); color: #fff; }
+.nav .cta:hover { background: #174634; color: #fff; }
+@media (max-width: 859px) { .nav .cta { display: none; } }
+.gift { background: var(--moss); color: #fff; padding-block: clamp(44px, 6vw, 76px); }
+.gift .wrap { display: grid; gap: 28px; }
+.gift .en { color: #A9C4B6; }
+.gift h2 { font-weight: 700; }
+.gift h2 + p { margin-top: 14px; }
+.gift .btn { margin: 0; background: #fff; color: var(--moss); }
+.gift .btn:hover { background: #E8EEEA; }
+.gift .fine { margin-top: 12px; font-size: 13px; opacity: .86; }
+.gift + .news { padding-top: clamp(56px, 8vw, 104px); }
+.contact.two h2 { font-size: clamp(20px, 2.1vw, 26px); }
+.contact.two .btn { margin-top: 22px; }
+.contact .alt { font-size: 14px; }
+@media (min-width: 860px) {
+  .gift .wrap { grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+}
